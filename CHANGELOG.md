@@ -31,6 +31,10 @@ See LICENSE in the root of the software repository for the full text of the Lice
 - 修正 `README.md` 源码下载地址为 `https://gitcode.com/cann/its-trip.git`，并补充所属 SIG、Issue 反馈入口。
 - 同步更新 `CONTRIBUTING.md` 中的 Fork / 克隆 / PR 流程为 GitCode。
 
+### Fixed
+
+- 修复 OCR Markdown 转为纯文本时丢失行首负号的问题，保留 `-4°C` 等负值，并继续移除列表标记。
+
 ---
 
 ## [0.1.0] - 2026-07-21

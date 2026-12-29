@@ -44,9 +44,13 @@ def _markdown_to_text(md: str) -> str:
             continue
         if s.startswith("```"):
             continue
-        # Drop headings/bullets markers.
-        s = s.lstrip("#").lstrip("*").lstrip("-").strip()
-        lines.append(s)
+        s = s.lstrip("#").lstrip("*")
+        if s.startswith(("- ", "-\t")):
+            s = s[1:]
+        elif not s.strip("-"):
+            # Standalone hyphens and horizontal rules have no text content.
+            s = ""
+        lines.append(s.strip())
     return "\n".join(lines).strip()
 
 
