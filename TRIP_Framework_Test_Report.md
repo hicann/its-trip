@@ -10,6 +10,8 @@ See LICENSE in the root of the software repository for the full text of the Lice
 
 # TRIP Framework Test Report
 
+[中文版](TRIP_Framework_Test_Report_zh.md)
+
 ## 1. Overview
 
 This report covers the inference deployment and test validation of the TRIP (Transport Reasoning with Intelligence Progression) framework on the Orange Pi AI Station powered by Ascend 310P. TRIP is a safety-certification foundation model architecture for complex transportation systems. It bridges the semantic-physical gap by integrating physical constraints with semantic reasoning. This test focuses on **inference-side functionality** and covers the following core features:
@@ -26,7 +28,9 @@ The test objective is to verify the functional correctness, inference performanc
 
 ## 2. Version Test Information
 
-**Hardware and version requirements**
+The current application requires **Python 3.10+**. See the [README](README.md) for installation instructions. The configuration and results below describe the TRIP v1.0 inference tests from July 2026.
+
+**Hardware and software used for testing**
 
 - **Product Model:** Orange Pi AI Station
 - **AI Processor:** Ascend 310P, with 10 AI Cores, a clock frequency of 1.08 GHz, and 176 TOPS of computing power
@@ -36,7 +40,7 @@ The test objective is to verify the functional correctness, inference performanc
 - **Operating System:** openEuler 22.03 LTS
 - **CANN Version:** CANN 7.0.RC1
 - **Driver Version:** 23.0.rc3
-- **Python Version:** Python 3.9
+- **Test environment Python version:** Python 3.9
 - **Inference Framework:** Ollama local model service + MindIE Ascend inference engine
 
 **Test Time:** July 2026

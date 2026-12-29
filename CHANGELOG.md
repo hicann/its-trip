@@ -18,6 +18,7 @@ See LICENSE in the root of the software repository for the full text of the Lice
 
 ### Added
 
+- 补充 [TRIP v1.0 中文测试报告](TRIP_Framework_Test_Report_zh.md)，区分历史测试环境和当前应用的 Python 3.10+ 要求。
 - 补充开源合规文档：`LICENSE`、`CONTRIBUTING.md`、`SECURITY.md`、`CHANGELOG.md`。
 - 重写 `README.md`，增加概述、版本配套、环境准备、源码下载、学习教程、目录结构、相关链接与问题反馈入口。
 - 为源码与文档补充 Southeast University Copyright 头（CANN 2.0 许可证声明格式）。
