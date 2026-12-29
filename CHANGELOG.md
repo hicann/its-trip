@@ -30,6 +30,10 @@ See LICENSE in the root of the software repository for the full text of the Lice
 
 ### Changed
 
+- 历史保存与索引读取在同一服务进程中协调多线程访问，防止并发研判结果从历史列表中丢失。
+  保持历史 JSON 格式与 200 条索引上限。离线验证命令：python3 tests/test_history_store.py，
+  使用标准库、临时目录和真实线程/文件，不调用 OCR、模型或 UI。
+
 - 根目录 `LICENSE` 由 Apache License 2.0 切换为 CANN Open Software License Agreement Version 2.0，与源文件头及 `OAT.xml` 对齐。
 - 按 ops-nn / 开源 checklist 完善 `OAT.xml` 过滤与 `licensematcher` 配置。
 - 修正 `README.md` 源码下载地址为 `https://gitcode.com/cann/its-trip.git`，并补充所属 SIG、Issue 反馈入口。

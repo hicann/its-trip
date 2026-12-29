@@ -9,16 +9,15 @@
 from __future__ import annotations
 
 import json
-import os
 import secrets
+import threading
 import time
-from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-
 RUNS_DIR = Path("runs")
 INDEX_FILE = RUNS_DIR / "index.json"
+_INDEX_LOCK = threading.Lock()
 
 
 def _now_id() -> str:
@@ -47,6 +46,12 @@ def _write_index(items: list[dict[str, Any]]) -> None:
 
 
 def save_run(*, result_dict: dict[str, Any], title: str | None = None) -> str:
+    """Persist a run, serializing index updates among threads in this process."""
+    with _INDEX_LOCK:
+        return _save_run(result_dict=result_dict, title=title)
+
+
+def _save_run(*, result_dict: dict[str, Any], title: str | None = None) -> str:
     """
     Persist a run as JSON without binary payloads.
     Pass in a dict (typically PipelineResult.model_dump()).
@@ -79,7 +84,8 @@ def save_run(*, result_dict: dict[str, Any], title: str | None = None) -> str:
 
 
 def list_runs() -> list[dict[str, Any]]:
-    return _read_index()
+    with _INDEX_LOCK:
+        return _read_index()
 
 
 def load_run(run_id: str) -> dict[str, Any] | None:
@@ -91,4 +97,3 @@ def load_run(run_id: str) -> dict[str, Any] | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return None
-
