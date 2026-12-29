@@ -16,6 +16,10 @@ See LICENSE in the root of the software repository for the full text of the Lice
 
 ## [Unreleased]
 
+### Fixed
+
+- 合并 PaddleOCR 返回的 PDF 各页识别文本，避免多页工单只使用第一页。
+
 ### Added
 
 - 补充 [TRIP v1.0 中文测试报告](TRIP_Framework_Test_Report_zh.md)，区分历史测试环境和当前应用的 Python 3.10+ 要求。

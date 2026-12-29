@@ -89,8 +89,8 @@ def parse_with_paddle_layout_parsing(
     if not lprs:
         return OcrParsed(markdown="", plain_text="", raw=raw)
 
-    # MVP: take the first document.
-    md = (lprs[0].get("markdown") or {}).get("text") or ""
-    plain = _markdown_to_text(md)
+    page_markdowns = [(page.get("markdown") or {}).get("text") or "" for page in lprs]
+    nonempty_pages = [page for page in page_markdowns if page.strip()]
+    md = "\n\n---\n\n".join(nonempty_pages)
+    plain = "\n\n".join(_markdown_to_text(page) for page in nonempty_pages)
     return OcrParsed(markdown=md, plain_text=plain, raw=raw)
-
